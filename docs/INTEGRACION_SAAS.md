@@ -343,7 +343,8 @@ Reglas por producto:
 | `documents` | prohibido | obligatorio según `required_documents`; `authorization_video` si tiene 65 años o más |
 
 - Celular: formato exacto `+5939XXXXXXXX`. Cédula: 10 dígitos (en producción se valida el dígito verificador).
-- Documentos: base64 **sin** prefijo `data:…;base64,`. Imágenes JPG/PNG ≤ 5 MB, PDF ≤ 5 MB, video MP4 ≤ 20 MB.
+- Documentos: base64 **sin** prefijo `data:…;base64,`. Imágenes JPG/PNG ≤ 10 MB, PDF ≤ 10 MB, video MP4 ≤ 20 MB
+  (tamaño del archivo antes de codificar; el catálogo los publica en `max_bytes`).
   El gateway inspecciona el contenido real; la extensión no importa.
 - **Contraseña del certificado (`password`, solo HEADLESS).** Es **opcional**. Si no se envía, FirmaSegura
   genera una aleatoria de 16 caracteres, que llega con el p12 en la entrega sellada (sección 9). **Es la

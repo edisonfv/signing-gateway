@@ -145,6 +145,22 @@ class RegularSignatureFlowTest extends TestCase
             ->assertJsonValidationErrors(['documents.identification_front', 'documents.identification_selfie']);
     }
 
+    public function test_documents_up_to_ten_megabytes_are_accepted(): void
+    {
+        $this->fakeFirmaSegura();
+        $tenMegabytes = 10 * 1024 * 1024;
+
+        $this->signedJson('POST', '/api/v1/signature-sessions', $this->regularPayload([
+            'documents' => ['company_ruc_pdf' => base64_encode(str_pad($this->pdf(), $tenMegabytes + 1))],
+        ]), ['Idempotency-Key' => 'op-1'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['documents.company_ruc_pdf' => '10 MB']);
+
+        $this->signedJson('POST', '/api/v1/signature-sessions', $this->regularPayload([
+            'documents' => ['company_ruc_pdf' => base64_encode(str_pad($this->pdf(), $tenMegabytes))],
+        ]), ['Idempotency-Key' => 'op-2'])->assertAccepted();
+    }
+
     public function test_provider_errors_can_be_corrected_and_are_revalidated(): void
     {
         $this->fakeFirmaSegura([

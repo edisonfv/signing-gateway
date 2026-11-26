@@ -32,13 +32,12 @@ final class DocumentType extends Enum
         };
     }
 
+    /**
+     * Imágenes y PDF hasta 10 MB; el video hasta 20 MB.
+     */
     public function maxBytes(): int
     {
-        return match (true) {
-            $this->isImage() => 5 * 1024 * 1024,
-            $this->equals(self::authorizationVideo()) => 20 * 1024 * 1024,
-            default => 5 * 1024 * 1024,
-        };
+        return $this->equals(self::authorizationVideo()) ? 20 * 1024 * 1024 : 10 * 1024 * 1024;
     }
 
     public function isImage(): bool
